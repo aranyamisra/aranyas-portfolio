@@ -1,0 +1,30 @@
+.beyond { background: rgba(46, 196, 182, 0.05); }
+
+.beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.2rem;
+}
+
+.beyond-card {
+  padding: 1.6rem 1.3rem;
+  text-align: center;
+  transition: transform 0.25s;
+}
+.beyond-card:hover { transform: translateY(-4px); }
+
+.beyond-emoji  { font-size: 2rem; margin-bottom: 0.7rem; display: block; }
+
+.beyond-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.beyond-desc {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}

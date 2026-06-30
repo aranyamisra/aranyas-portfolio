@@ -1,0 +1,182 @@
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 4rem;
+  position: relative;
+  overflow: hidden;
+  gap: 3rem;
+}
+
+/* ── BLOBS ── */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.22;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+.blob-1 { width: 360px; height: 360px; background: var(--teal);      top: -80px;    right: -60px;  animation-delay: 0s; }
+.blob-2 { width: 240px; height: 240px; background: var(--coral);     bottom: 100px; right: 180px;  animation-delay: 3s; }
+.blob-3 { width: 160px; height: 160px; background: var(--sand-dark); top: 200px;    right: 340px;  animation-delay: 5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0)     scale(1);    }
+  50%       { transform: translateY(-22px) scale(1.04); }
+}
+
+/* ── LEFT ── */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--coral);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  animation: fadeUp 0.7s 0.2s both;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  margin-bottom: 1.2rem;
+  animation: fadeUp 0.7s 0.4s both;
+}
+.hero-name span { color: var(--teal); }
+
+.hero-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.8vw, 1.3rem);
+  color: var(--ink-soft);
+  max-width: 440px;
+  line-height: 1.6;
+  margin-bottom: 2.2rem;
+  animation: fadeUp 0.7s 0.6s both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.8s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RIGHT ── */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  z-index: 1;
+  animation: fadeUp 0.8s 0.5s both;
+}
+
+/* ── SKILLS CLOUD ── */
+.skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.skill-badge {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--badge-color, #fff);
+  color: var(--badge-color, #fff);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  animation: badgePop 0.5s both, floatBadge 4s ease-in-out infinite;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--badge-color, #fff) 30%, transparent);
+  transition: transform 0.2s;
+  cursor: default;
+}
+
+.skill-badge:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+@keyframes badgePop {
+  from { opacity: 0; transform: scale(0.8) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+/* ── CODE CARD ── */
+.code-card {
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(28, 43, 58, 0.82) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.code-dot {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.code-filename {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.4);
+  margin-left: 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+.code-body {
+  padding: 1.1rem 1.3rem;
+  min-height: 140px;
+}
+
+/* ── WAVE ── */
+.hero-wave {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+  z-index: 0;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 7rem 1.4rem 3rem;
+    gap: 2.5rem;
+  }
+  .blob-1 { width: 220px; height: 220px; }
+  .blob-2 { display: none; }
+}

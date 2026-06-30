@@ -1,0 +1,58 @@
+.about { background: rgba(46, 196, 182, 0.04); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.about-text p {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  margin-bottom: 1.1rem;
+}
+.about-text p strong { color: var(--teal-deep); }
+
+.about-quote-inline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--teal-deep) !important;
+  font-size: 0.97rem;
+  margin-top: 1.4rem;
+  line-height: 1.6;
+}
+
+.about-card { padding: 2rem; }
+
+.about-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+  border-left: 3px solid var(--coral);
+  padding-left: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  background: rgba(46, 196, 182, 0.12);
+  color: var(--teal-deep);
+  border: 1px solid rgba(46, 196, 182, 0.3);
+  padding: 0.3rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-family: 'Space Mono', monospace;
+}
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
